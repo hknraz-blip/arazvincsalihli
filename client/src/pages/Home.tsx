@@ -1,4 +1,3 @@
-import { useAuth } from "@/_core/hooks/useAuth";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Phone, MapPin, Instagram, Construction, Shield, Clock, Award, Truck, CheckCircle, Star, ArrowRight, ChevronDown, X, ChevronLeft, ChevronRight, ZoomIn, Building, MessageCircle, Wrench, Sparkles } from "lucide-react";
@@ -16,7 +15,6 @@ export default function Home() {
     canonical: "https://arazvincsalihli.com/",
   });
 
-  const { user, loading, error, isAuthenticated, logout } = useAuth();
   const [scrollY, setScrollY] = useState(0);
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [lightboxIndex, setLightboxIndex] = useState(0);

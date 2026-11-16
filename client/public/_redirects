@@ -1,1 +1,31 @@
-/*    /index.html    200
+# Bilinen sayfalar kendi HTML dosyasını döner.
+# Eşleşmeyen adresler 404.html ile 404 olur. Ana sayfaya 200 ile düşmez.
+/mobil-vinc-kiralama-salihli    /mobil-vinc-kiralama-salihli/index.html    200
+/sepetli-vinc-kiralama-salihli    /sepetli-vinc-kiralama-salihli/index.html    200
+/agir-vasita-kurtarma-salihli    /agir-vasita-kurtarma-salihli/index.html    200
+/insaat-vinc-kiralama-salihli    /insaat-vinc-kiralama-salihli/index.html    200
+/sanayi-vinc-kiralama-salihli    /sanayi-vinc-kiralama-salihli/index.html    200
+/guvenli-tasima-salihli    /guvenli-tasima-salihli/index.html    200
+/acil-vinc-hizmeti-salihli    /acil-vinc-hizmeti-salihli/index.html    200
+/service/mobile-crane    /service/mobile-crane/index.html    200
+/service/safe-transport    /service/safe-transport/index.html    200
+/service/24-7    /service/24-7/index.html    200
+/service/construction    /service/construction/index.html    200
+/service/industrial    /service/industrial/index.html    200
+/blog    /blog/index.html    200
+/blog/sepetli-vinc-mi-iskele-mi    /blog/sepetli-vinc-mi-iskele-mi/index.html    200
+/blog/salihli-vinc-kiralama-fiyatlari    /blog/salihli-vinc-kiralama-fiyatlari/index.html    200
+/blog/agir-vasita-kamyon-kurtarma-rehberi    /blog/agir-vasita-kamyon-kurtarma-rehberi/index.html    200
+/blog/salihli-vinc-kiralama    /blog/salihli-vinc-kiralama/index.html    200
+/blog/hiab-vinc-nedir    /blog/hiab-vinc-nedir/index.html    200
+/blog/agir-yuk-tasima-guvenlik    /blog/agir-yuk-tasima-guvenlik/index.html    200
+/blog/vinc-operasyonunda-hava-kosullari    /blog/vinc-operasyonunda-hava-kosullari/index.html    200
+/blog/sanayi-tesislerinde-vinc-kiralama    /blog/sanayi-tesislerinde-vinc-kiralama/index.html    200
+/blog/mobil-vinc-nedir    /blog/mobil-vinc-nedir/index.html    200
+/blog/acil-vinc-hizmeti-7-24    /blog/acil-vinc-hizmeti-7-24/index.html    200
+/alasehir-vinc-kiralama    /alasehir-vinc-kiralama/index.html    200
+/kula-vinc-kiralama    /kula-vinc-kiralama/index.html    200
+/demirci-vinc-kiralama    /demirci-vinc-kiralama/index.html    200
+/koprubasi-sarigol-vinc-kiralama    /koprubasi-sarigol-vinc-kiralama/index.html    200
+/ahmetli-vinc-kiralama    /ahmetli-vinc-kiralama/index.html    200
+

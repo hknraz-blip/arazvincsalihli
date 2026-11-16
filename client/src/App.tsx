@@ -1,40 +1,39 @@
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import { lazy, Suspense } from "react";
-import { Route, Switch } from "wouter";
+import { Route, Switch, Router as WouterRouter } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
+import MobileCallBar from "./components/MobileCallBar";
 import { ThemeProvider } from "./contexts/ThemeContext";
+import Home from "./pages/Home";
+import NotFound from "./pages/NotFound";
+import FileManager from "./pages/FileManager";
+import ServiceMobilCrane from "./pages/ServiceMobilCrane";
+import ServiceSafeTransport from "./pages/ServiceSafeTransport";
+import Service24_7 from "./pages/Service24_7";
+import ServiceConstruction from "./pages/ServiceConstruction";
+import ServiceIndustrial from "./pages/ServiceIndustrial";
+import ServiceSepetliVinc from "./pages/ServiceSepetliVinc";
+import ServiceAgirVasitaKurtarma from "./pages/ServiceAgirVasitaKurtarma";
+import Blog from "./pages/Blog";
+import BlogSalihliVincKiralama from "./pages/BlogSalihliVincKiralama";
+import BlogSepetliVincMiIskeleMi from "./pages/BlogSepetliVincMiIskeleMi";
+import BlogSalihliVincKiralamaFiyatlari from "./pages/BlogSalihliVincKiralamaFiyatlari";
+import BlogAgirVasitaKurtarmaRehberi from "./pages/BlogAgirVasitaKurtarmaRehberi";
+import BlogHiabVincNedir from "./pages/BlogHiabVincNedir";
+import BlogAgirYukTasimaGuvenlik from "./pages/BlogAgirYukTasimaGuvenlik";
+import BlogVincOperasyonundaHavaKosullari from "./pages/BlogVincOperasyonundaHavaKosullari";
+import BlogSanayiTesislerindeVincKiralama from "./pages/BlogSanayiTesislerindeVincKiralama";
+import BlogMobilVincNedir from "./pages/BlogMobilVincNedir";
+import BlogAcilVincHizmeti from "./pages/BlogAcilVincHizmeti";
+import LocationAlasehir from "./pages/LocationAlasehir";
+import LocationKula from "./pages/LocationKula";
+import LocationDemirci from "./pages/LocationDemirci";
+import LocationKoprubasiSarigol from "./pages/LocationKoprubasiSarigol";
+import LocationAhmetli from "./pages/LocationAhmetli";
 
-const Home = lazy(() => import("./pages/Home"));
-const NotFound = lazy(() => import("./pages/NotFound"));
-const FileManager = lazy(() => import("./pages/FileManager"));
-const ServiceMobilCrane = lazy(() => import("./pages/ServiceMobilCrane"));
-const ServiceSafeTransport = lazy(() => import("./pages/ServiceSafeTransport"));
-const Service24_7 = lazy(() => import("./pages/Service24_7"));
-const ServiceConstruction = lazy(() => import("./pages/ServiceConstruction"));
-const ServiceIndustrial = lazy(() => import("./pages/ServiceIndustrial"));
-const ServiceSepetliVinc = lazy(() => import("./pages/ServiceSepetliVinc"));
-const ServiceAgirVasitaKurtarma = lazy(() => import("./pages/ServiceAgirVasitaKurtarma"));
-const Blog = lazy(() => import("./pages/Blog"));
-const BlogSalihliVincKiralama = lazy(() => import("./pages/BlogSalihliVincKiralama"));
-const BlogSepetliVincMiIskeleMi = lazy(() => import("./pages/BlogSepetliVincMiIskeleMi"));
-const BlogSalihliVincKiralamaFiyatlari = lazy(() => import("./pages/BlogSalihliVincKiralamaFiyatlari"));
-const BlogAgirVasitaKurtarmaRehberi = lazy(() => import("./pages/BlogAgirVasitaKurtarmaRehberi"));
-const BlogHiabVincNedir = lazy(() => import("./pages/BlogHiabVincNedir"));
-const BlogAgirYukTasimaGuvenlik = lazy(() => import("./pages/BlogAgirYukTasimaGuvenlik"));
-const BlogVincOperasyonundaHavaKosullari = lazy(() => import("./pages/BlogVincOperasyonundaHavaKosullari"));
-const BlogSanayiTesislerindeVincKiralama = lazy(() => import("./pages/BlogSanayiTesislerindeVincKiralama"));
-const BlogMobilVincNedir = lazy(() => import("./pages/BlogMobilVincNedir"));
-const BlogAcilVincHizmeti = lazy(() => import("./pages/BlogAcilVincHizmeti"));
-const LocationAlasehir = lazy(() => import("./pages/LocationAlasehir"));
-const LocationKula = lazy(() => import("./pages/LocationKula"));
-const LocationDemirci = lazy(() => import("./pages/LocationDemirci"));
-const LocationKoprubasiSarigol = lazy(() => import("./pages/LocationKoprubasiSarigol"));
-const LocationAhmetli = lazy(() => import("./pages/LocationAhmetli"));
-
-function Router() {
-  return (
-    <Suspense fallback={<div className="min-h-screen flex items-center justify-center bg-white"><div className="w-8 h-8 border-4 border-orange-600 border-t-transparent rounded-full animate-spin"></div></div>}>
+function AppRouter() {
+  const hook = (globalThis as { __WOUTER_HOOK__?: () => [string, (path: string) => void] }).__WOUTER_HOOK__;
+  const routes = (
       <Switch>
         <Route path="/" component={Home} />
         <Route path="/files" component={FileManager} />
@@ -73,11 +72,12 @@ function Router() {
         <Route path="/404" component={NotFound} />
         <Route component={NotFound} />
       </Switch>
-    </Suspense>
   );
+  if (hook) {
+    return <WouterRouter hook={hook}>{routes}</WouterRouter>;
+  }
+  return <WouterRouter>{routes}</WouterRouter>;
 }
-
-import MobileCallBar from "./components/MobileCallBar";
 
 function App() {
   return (
@@ -85,7 +85,7 @@ function App() {
       <ThemeProvider defaultTheme="light">
         <TooltipProvider>
           <Toaster />
-          <Router />
+          <AppRouter />
           <MobileCallBar />
         </TooltipProvider>
       </ThemeProvider>

@@ -2,7 +2,7 @@ import fs from "fs";
 import path from "path";
 import React from "react";
 import { renderToString } from "react-dom/server";
-import { Router } from "wouter";
+import App from "../client/src/App";
 
 // Ensure global React for JSX components compiled without explicit import
 (globalThis as any).React = React;
@@ -34,6 +34,8 @@ import BlogHiabVincNedir from "../client/src/pages/BlogHiabVincNedir";
 import BlogAgirYukTasimaGuvenlik from "../client/src/pages/BlogAgirYukTasimaGuvenlik";
 import BlogVincOperasyonundaHavaKosullari from "../client/src/pages/BlogVincOperasyonundaHavaKosullari";
 import BlogSanayiTesislerindeVincKiralama from "../client/src/pages/BlogSanayiTesislerindeVincKiralama";
+import BlogMobilVincNedir from "../client/src/pages/BlogMobilVincNedir";
+import BlogAcilVincHizmeti from "../client/src/pages/BlogAcilVincHizmeti";
 import LocationAlasehir from "../client/src/pages/LocationAlasehir";
 import LocationKula from "../client/src/pages/LocationKula";
 import LocationDemirci from "../client/src/pages/LocationDemirci";
@@ -269,6 +271,26 @@ const routes: RouteDef[] = [
       ogImage: "https://arazvincsalihli.com/araz-vinc-machine.jpg",
     },
   },
+  {
+    path: "/blog/mobil-vinc-nedir",
+    component: BlogMobilVincNedir,
+    fallbackSeo: {
+      title: "Mobil Vinç Nedir? Ne Zaman Kullanılır? | Araz Vinç Salihli",
+      description: "Mobil vinç nedir, hangi işlerde tercih edilir, Hiab ile farkı nedir? Salihli ve Manisa'da mobil vinç kiralama rehberi. Tel: 0544 451 33 41",
+      canonical: "https://arazvincsalihli.com/blog/mobil-vinc-nedir",
+      ogImage: "https://arazvincsalihli.com/araz-vinc-machine.jpg",
+    },
+  },
+  {
+    path: "/blog/acil-vinc-hizmeti-7-24",
+    component: BlogAcilVincHizmeti,
+    fallbackSeo: {
+      title: "Salihli’de Acil Vinç Hizmeti: 7/24 Ne Zaman Aranmalı? | Araz Vinç",
+      description: "Kaza, arıza veya acil montaj durumlarında Salihli ve Manisa’da 7/24 vinç hizmeti nasıl çalışır? Ne zaman acil vinç çağrılmalı? Tel: 0544 451 33 41",
+      canonical: "https://arazvincsalihli.com/blog/acil-vinc-hizmeti-7-24",
+      ogImage: "https://arazvincsalihli.com/araz-vinc-machine.jpg",
+    },
+  },
   // Konum Sayfaları
   {
     path: "/alasehir-vinc-kiralama",
@@ -354,6 +376,32 @@ function replaceMeta(html: string, nameAttr: string, nameValue: string, contentV
   return html;
 }
 
+function splitHoistedTags(html: string): { body: string; hoisted: string } {
+  const hoisted: string[] = [];
+  const body = html.replace(
+    /<link\b[^>]*\brel=["'](?:preload|modulepreload|preconnect|dns-prefetch)["'][^>]*\/?>/gi,
+    (tag) => {
+      hoisted.push(tag);
+      return "";
+    }
+  );
+  return { body, hoisted: hoisted.join("\n") };
+}
+
+function writeRedirects(distDir: string) {
+  const lines = [
+    "# Bilinen sayfalar kendi HTML dosyasını döner.",
+    "# Eşleşmeyen adresler 404.html ile 404 olur. Ana sayfaya 200 ile düşmez.",
+  ];
+  for (const route of routes) {
+    if (route.path === "/" || route.path === "/404") continue;
+    lines.push(`${route.path}    ${route.path}/index.html    200`);
+  }
+  const file = lines.join("\n") + "\n";
+  fs.writeFileSync(path.join(distDir, "_redirects"), file);
+  fs.writeFileSync(path.resolve(process.cwd(), "client", "public", "_redirects"), file);
+}
+
 function replaceCanonical(html: string, canonicalUrl: string): string {
   const regex = new RegExp(`(<link\\b[^>]*\\brel=["']canonical["'][^>]*\\bhref=)(["'])([\\s\\S]*?)\\2([^>]*>)`, "i");
   if (regex.test(html)) {
@@ -381,15 +429,10 @@ async function runPrerender() {
   for (const route of routes) {
     try {
       (globalThis as any).__SEO_METADATA_STORE__ = {};
+      (globalThis as any).__WOUTER_HOOK__ = () => [route.path, () => {}];
 
-      const staticHook = () => [route.path, () => {}] as [string, (to: string) => void];
-      const bodyHtml = renderToString(
-        React.createElement(
-          Router,
-          { hook: staticHook },
-          React.createElement(route.component)
-        )
-      );
+      const rendered = renderToString(React.createElement(App));
+      const { body: bodyHtml, hoisted } = splitHoistedTags(rendered);
 
       const capturedSeo: SeoMetadata = (globalThis as any).__SEO_METADATA_STORE__ || {};
       const seo: Required<SeoMetadata> = {
@@ -425,7 +468,12 @@ async function runPrerender() {
       // 5. Canonical link
       pageHtml = replaceCanonical(pageHtml, seo.canonical);
 
-      // 6. Inject Pre-rendered Body inside #root
+      // 6. React'in başa eklediği preload linklerini head'e al. #root içinde kalırsa hydrate uyuşmaz.
+      if (hoisted) {
+        pageHtml = pageHtml.replace("</head>", `${hoisted}\n</head>`);
+      }
+
+      // 7. Inject Pre-rendered Body inside #root
       pageHtml = pageHtml.replace('<div id="root"></div>', `<div id="root">${bodyHtml}</div>`);
 
       // 7. Write to target directory
@@ -447,6 +495,7 @@ async function runPrerender() {
     }
   }
 
+  writeRedirects(distDir);
   console.log(`\n🎉 SSG Pre-rendering complete! ${successCount}/${routes.length} static pages created.\n`);
 }
 

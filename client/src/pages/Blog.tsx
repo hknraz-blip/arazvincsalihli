@@ -1,7 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { ArrowLeft, Phone, ArrowRight } from "lucide-react";
-import { useLocation } from "wouter";
+import { Link } from "wouter";
 import { useSEO } from "@/hooks/useSEO";
 
 const posts = [
@@ -68,8 +68,6 @@ const posts = [
 ];
 
 export default function Blog() {
-  const [, navigate] = useLocation();
-
   useSEO({
     title: "Blog | Vinç Kiralama Rehberi – Araz Vinç Salihli",
     description: "Salihli ve Manisa'da vinç kiralama, iş güvenliği, Hiab vinç ve sanayi taşımacılığı hakkında uzman yazıları. Araz Vinç resmi blogu.",
@@ -81,11 +79,11 @@ export default function Blog() {
       <header className="fixed top-0 left-0 right-0 bg-white/95 backdrop-blur-md shadow-md z-50">
         <div className="container mx-auto px-4">
           <nav className="flex items-center justify-between h-16">
-            <button onClick={() => navigate("/")} className="flex items-center gap-2 text-gray-700 hover:text-orange-600 transition-colors">
+            <Link href="/" className="flex items-center gap-2 text-gray-700 hover:text-orange-600 transition-colors">
               <ArrowLeft className="h-5 w-5" />
               <span className="font-medium">Geri Dön</span>
-            </button>
-            <h1 className="text-2xl font-bold text-gray-900">Blog</h1>
+            </Link>
+            <span className="text-xl font-bold text-gray-900">Araz Vinç Blog</span>
             <a href="tel:05444513341">
               <Button className="bg-gradient-to-r from-orange-600 to-orange-700 hover:from-orange-700 hover:to-orange-800 text-white shadow-lg">
                 <Phone className="h-4 w-4 mr-2" />Hemen Ara
@@ -95,24 +93,26 @@ export default function Blog() {
         </div>
       </header>
 
-      <section className="pt-28 pb-16 bg-gray-50">
+      <section className="pt-28 pb-16 bg-gray-50 flex-1">
         <div className="container mx-auto px-4">
           <div className="max-w-3xl mb-12">
-            <h1 className="text-5xl font-bold text-gray-900 mb-4">Vinç & Kaldırma Rehberi</h1>
-            <p className="text-xl text-gray-600">Salihli ve Manisa'da vinç kiralama hakkında uzman içerikler.</p>
+            <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">Vinç &amp; Kaldırma Rehberi</h1>
+            <p className="text-xl text-gray-600">Salihli, Alaşehir, Kula ve Manisa genelinde sepetli vinç, mobil vinç, Hiab kiralama ve ağır vasıta kurtarma hakkında uzman saha rehberleri.</p>
           </div>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {posts.map((post) => (
-              <Card key={post.slug} className="border-0 shadow-lg hover:shadow-xl transition-shadow cursor-pointer" onClick={() => navigate(`/blog/${post.slug}`)}>
-                <CardContent className="p-6">
-                  <p className="text-sm text-orange-600 mb-2">{post.date}</p>
-                  <h2 className="font-bold text-gray-900 mb-3 leading-snug">{post.title}</h2>
-                  <p className="text-gray-600 text-sm mb-4 line-clamp-3">{post.excerpt}</p>
-                  <span className="inline-flex items-center gap-1 text-orange-600 text-sm font-medium">
-                    Devamını Oku <ArrowRight className="h-4 w-4" />
-                  </span>
-                </CardContent>
-              </Card>
+              <Link key={post.slug} href={`/blog/${post.slug}`} className="block h-full group">
+                <Card className="h-full border-0 shadow-lg group-hover:shadow-xl transition-shadow cursor-pointer">
+                  <CardContent className="p-6 flex flex-col h-full">
+                    <p className="text-sm text-orange-600 mb-2">{post.date}</p>
+                    <h2 className="font-bold text-gray-900 mb-3 leading-snug group-hover:text-orange-600 transition-colors">{post.title}</h2>
+                    <p className="text-gray-600 text-sm mb-4 line-clamp-3 flex-1">{post.excerpt}</p>
+                    <span className="inline-flex items-center gap-1 text-orange-600 text-sm font-medium">
+                      Devamını Oku <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
+                    </span>
+                  </CardContent>
+                </Card>
+              </Link>
             ))}
           </div>
         </div>
@@ -128,6 +128,19 @@ export default function Blog() {
           </a>
         </div>
       </section>
+
+      <footer className="bg-gray-950 text-white py-10 border-t border-gray-800">
+        <div className="container mx-auto px-4 text-center text-gray-400 text-sm">
+          <p className="mb-4">© {new Date().getFullYear()} Araz Vinç Salihli. Tüm hakları saklıdır.</p>
+          <div className="flex flex-wrap justify-center gap-6 text-xs text-gray-400">
+            <Link href="/" className="hover:text-orange-400 transition-colors">Ana Sayfa</Link>
+            <Link href="/sepetli-vinc-kiralama-salihli" className="hover:text-orange-400 transition-colors">Sepetli Vinç</Link>
+            <Link href="/mobil-vinc-kiralama-salihli" className="hover:text-orange-400 transition-colors">Mobil Vinç</Link>
+            <Link href="/agir-vasita-kurtarma-salihli" className="hover:text-orange-400 transition-colors">Ağır Vasıta Kurtarma</Link>
+            <Link href="/acil-vinc-hizmeti-salihli" className="hover:text-orange-400 transition-colors">7/24 Acil Vinç</Link>
+          </div>
+        </div>
+      </footer>
     </div>
   );
 }

@@ -26,6 +26,8 @@ import ServiceIndustrial from "../client/src/pages/ServiceIndustrial";
 import ServiceSepetliVinc from "../client/src/pages/ServiceSepetliVinc";
 import ServiceAgirVasitaKurtarma from "../client/src/pages/ServiceAgirVasitaKurtarma";
 import Blog from "../client/src/pages/Blog";
+import BlogMobilVincNedir from "../client/src/pages/BlogMobilVincNedir";
+import BlogAcilVincHizmeti from "../client/src/pages/BlogAcilVincHizmeti";
 import BlogSalihliVincKiralama from "../client/src/pages/BlogSalihliVincKiralama";
 import BlogSepetliVincMiIskeleMi from "../client/src/pages/BlogSepetliVincMiIskeleMi";
 import BlogSalihliVincKiralamaFiyatlari from "../client/src/pages/BlogSalihliVincKiralamaFiyatlari";
@@ -34,8 +36,6 @@ import BlogHiabVincNedir from "../client/src/pages/BlogHiabVincNedir";
 import BlogAgirYukTasimaGuvenlik from "../client/src/pages/BlogAgirYukTasimaGuvenlik";
 import BlogVincOperasyonundaHavaKosullari from "../client/src/pages/BlogVincOperasyonundaHavaKosullari";
 import BlogSanayiTesislerindeVincKiralama from "../client/src/pages/BlogSanayiTesislerindeVincKiralama";
-import BlogMobilVincNedir from "../client/src/pages/BlogMobilVincNedir";
-import BlogAcilVincHizmeti from "../client/src/pages/BlogAcilVincHizmeti";
 import LocationAlasehir from "../client/src/pages/LocationAlasehir";
 import LocationKula from "../client/src/pages/LocationKula";
 import LocationDemirci from "../client/src/pages/LocationDemirci";
@@ -86,7 +86,7 @@ const routes: RouteDef[] = [
       title: "Salihli Ağır Vasıta Kurtarma | Kamyon, Tır & İş Makinesi – Araz Vinç",
       description: "Salihli, Alaşehir, Kula ve Ahmetli çevre yollarında devrilen kamyon, tır, mikser ve iş makinesi kurtarma. 7/24 acil müdahale: 0544 451 33 41",
       canonical: "https://arazvincsalihli.com/agir-vasita-kurtarma-salihli",
-      ogImage: "https://arazvincsalihli.com/araz-vinc-machine.jpg",
+      ogImage: "https://arazvincsalihli.com/galeri/damperli-kamyon-kurtarma-1.webp",
     },
   },
   {
@@ -185,9 +185,29 @@ const routes: RouteDef[] = [
     path: "/blog",
     component: Blog,
     fallbackSeo: {
-      title: "Vinç Kiralama Rehberi & Blog | Salihli Araz Vinç",
-      description: "Salihli, Alaşehir ve Kula'da vinç kiralama, sepetli platform, iş güvenliği ve ağır yük taşıma hakkında uzman rehberler ve sektörel makaleler.",
+      title: "Blog | Vinç Kiralama Rehberi – Araz Vinç Salihli",
+      description: "Salihli ve Manisa'da vinç kiralama, iş güvenliği, Hiab vinç ve sanayi taşımacılığı hakkında uzman yazıları. Araz Vinç resmi blogu.",
       canonical: "https://arazvincsalihli.com/blog",
+      ogImage: "https://arazvincsalihli.com/araz-vinc-machine.jpg",
+    },
+  },
+  {
+    path: "/blog/mobil-vinc-nedir",
+    component: BlogMobilVincNedir,
+    fallbackSeo: {
+      title: "Mobil Vinç Nedir? Ne Zaman Kullanılır? | Araz Vinç Salihli",
+      description: "Mobil vinçlerin özellikleri, kullanım alanları ve Salihli bölgesinde ne zaman tercih edilmesi gerektiği hakkında kapsamlı rehber.",
+      canonical: "https://arazvincsalihli.com/blog/mobil-vinc-nedir",
+      ogImage: "https://arazvincsalihli.com/araz-vinc-machine.jpg",
+    },
+  },
+  {
+    path: "/blog/acil-vinc-hizmeti-7-24",
+    component: BlogAcilVincHizmeti,
+    fallbackSeo: {
+      title: "Salihli'de Acil Vinç Hizmeti: 7/24 Ne Zaman Aranmalı? | Araz Vinç",
+      description: "Kaza, arıza veya acil montaj durumlarında Salihli ve Manisa'da 7/24 vinç hizmeti nasıl çalışır? Hızlı müdahale rehberi.",
+      canonical: "https://arazvincsalihli.com/blog/acil-vinc-hizmeti-7-24",
       ogImage: "https://arazvincsalihli.com/araz-vinc-machine.jpg",
     },
   },
@@ -268,26 +288,6 @@ const routes: RouteDef[] = [
       title: "Sanayi Tesisleri ve Fabrikalarda Makine Montajında Vinç Seçimi | Araz Vinç",
       description: "OSB ve fabrikalarda ağır pres, enjeksiyon makineleri, jeneratör ve trafoların kapalı alanlarda hassas montajı ve vinçle taşınması.",
       canonical: "https://arazvincsalihli.com/blog/sanayi-tesislerinde-vinc-kiralama",
-      ogImage: "https://arazvincsalihli.com/araz-vinc-machine.jpg",
-    },
-  },
-  {
-    path: "/blog/mobil-vinc-nedir",
-    component: BlogMobilVincNedir,
-    fallbackSeo: {
-      title: "Mobil Vinç Nedir? Ne Zaman Kullanılır? | Araz Vinç Salihli",
-      description: "Mobil vinç nedir, hangi işlerde tercih edilir, Hiab ile farkı nedir? Salihli ve Manisa'da mobil vinç kiralama rehberi. Tel: 0544 451 33 41",
-      canonical: "https://arazvincsalihli.com/blog/mobil-vinc-nedir",
-      ogImage: "https://arazvincsalihli.com/araz-vinc-machine.jpg",
-    },
-  },
-  {
-    path: "/blog/acil-vinc-hizmeti-7-24",
-    component: BlogAcilVincHizmeti,
-    fallbackSeo: {
-      title: "Salihli’de Acil Vinç Hizmeti: 7/24 Ne Zaman Aranmalı? | Araz Vinç",
-      description: "Kaza, arıza veya acil montaj durumlarında Salihli ve Manisa’da 7/24 vinç hizmeti nasıl çalışır? Ne zaman acil vinç çağrılmalı? Tel: 0544 451 33 41",
-      canonical: "https://arazvincsalihli.com/blog/acil-vinc-hizmeti-7-24",
       ogImage: "https://arazvincsalihli.com/araz-vinc-machine.jpg",
     },
   },

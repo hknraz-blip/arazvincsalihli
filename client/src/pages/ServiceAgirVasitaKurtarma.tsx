@@ -1,19 +1,18 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { ArrowLeft, Phone, Shield, CheckCircle, Clock, Zap, MapPin, AlertTriangle, Truck, Wrench, ChevronDown } from "lucide-react";
-import { useLocation } from "wouter";
+import { ArrowLeft, Phone, Shield, CheckCircle, Clock, Zap, MapPin, AlertTriangle, Truck, Wrench, ChevronDown, BookOpen } from "lucide-react";
+import { Link } from "wouter";
 import { useSEO } from "@/hooks/useSEO";
 
 declare function gtagSendEvent(url: string): false;
 const trackCall = () => { if (typeof gtagSendEvent === 'function') gtagSendEvent('tel:05444513341'); };
 
 export default function ServiceAgirVasitaKurtarma() {
-  const [, navigate] = useLocation();
-
   useSEO({
     title: "Salihli Ağır Vasıta Kurtarma | Kamyon, Tır & İş Makinesi – Araz Vinç",
     description: "Salihli, D300 karayolu, Alaşehir, Kula ve Ahmetli'de 7/24 devrilmiş kamyon, tır, dorse ve batmış iş makinesi vinçle kurtarma. Hemen arayın: 0544 451 33 41",
     canonical: "https://arazvincsalihli.com/agir-vasita-kurtarma-salihli",
+    ogImage: "https://arazvincsalihli.com/galeri/damperli-kamyon-kurtarma-1.webp",
   });
 
   return (
@@ -46,11 +45,11 @@ export default function ServiceAgirVasitaKurtarma() {
       <header className="fixed top-0 left-0 right-0 bg-white/95 backdrop-blur-md shadow-md z-50">
         <div className="container mx-auto px-4">
           <nav className="flex items-center justify-between h-16">
-            <button onClick={() => navigate("/")} className="flex items-center gap-2 text-gray-700 hover:text-orange-600 transition-colors">
+            <Link href="/" className="flex items-center gap-2 text-gray-700 hover:text-orange-600 transition-colors">
               <ArrowLeft className="h-5 w-5" /><span className="font-medium">Ana Sayfa</span>
-            </button>
+            </Link>
             <div className="hidden md:flex items-center gap-2 text-sm text-gray-500">
-              <span>Ana Sayfa</span><span>/</span><span>Hizmetler</span><span>/</span><span className="text-orange-600 font-semibold">Ağır Vasıta Kurtarma</span>
+              <Link href="/" className="hover:text-orange-600 transition-colors">Ana Sayfa</Link><span>/</span><span>Hizmetler</span><span>/</span><span className="text-orange-600 font-semibold">Ağır Vasıta Kurtarma</span>
             </div>
             <a href="tel:05444513341" onClick={trackCall}>
               <Button className="bg-gradient-to-r from-orange-600 to-orange-700 hover:from-orange-700 hover:to-orange-800 text-white shadow-lg">
@@ -115,7 +114,6 @@ export default function ServiceAgirVasitaKurtarma() {
                   src="/galeri/damperli-kamyon-kurtarma-1.webp" 
                   alt="Salihli Kamyon Kurtarma Vinç Operasyonu" 
                   className="rounded-2xl w-full h-80 object-cover shadow-inner"
-                  loading="lazy"
                   decoding="async"
                 />
                 <div className="p-4 text-white">
@@ -184,6 +182,83 @@ export default function ServiceAgirVasitaKurtarma() {
         </div>
       </section>
 
+      {/* Kurtarma Operasyon Süreci & Teknik Standartlar */}
+      <section className="py-20 bg-white border-t border-gray-100">
+        <div className="container mx-auto px-4">
+          <div className="max-w-5xl mx-auto">
+            <div className="text-center mb-12">
+              <div className="inline-block mb-3 px-4 py-1 bg-orange-100 border border-orange-200 rounded-full">
+                <span className="text-orange-700 text-sm font-semibold">Hasarsız Kurtarma Protokolü</span>
+              </div>
+              <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+                Ağır Vasıta Kurtarma Operasyonu Nasıl Yönetilir?
+              </h2>
+              <p className="text-gray-600 max-w-3xl mx-auto">
+                Devrilen veya şarampole inen bir kamyon, tır ya da iş makinesine yanlış noktadan çekme halatı bağlamak şasi eğilmesine, dingil kırılmasına veya dorse yırtılmasına yol açabilir. Araz Vinç Salihli ekibi her kaza senaryosunu 4 aşamalı mühendislik güvenliğiyle yürütür.
+              </p>
+            </div>
+
+            <div className="grid md:grid-cols-2 gap-6 mb-10">
+              {[
+                {
+                  icon: Shield,
+                  step: "1. Olay Yeri Güvenliği & Zemin Kurulumu",
+                  text: "Jandarma veya Bölge Trafik koordinasyonu ile şerit emniyeti alınır. 55 tonluk Hiab ve mobil vinçlerimizin denge ayakları (stabilizatör) sert zemin plakaları üzerine kurularak kayma riski sıfırlanır."
+                },
+                {
+                  icon: Wrench,
+                  step: "2. Yük Aktarımı & Denge Hesabı",
+                  text: "Dorsede ağır veya dökme yük varsa öncelikle yükün zarar görmemesi için kontrollü aktarım yapılır. Aracın ağırlık merkezi, eğim açısı ve şasi bağlantı noktaları belirlenir."
+                },
+                {
+                  icon: Truck,
+                  step: "3. Korumalı Sapanlama & Kontrollü Doğrultma",
+                  text: "Çelik halatların araç kaporta ve şasisine zarar vermemesi için yüksek mukavemetli polyester sapanlar ve kilitli mapalar kullanılır. Gerekli noktalarda çift bom desteğiyle araç tek hamlede tekerlekleri üzerine alınır."
+                },
+                {
+                  icon: CheckCircle,
+                  step: "4. Yola Alma & Kasko / Sigorta Evrakları",
+                  text: "Yola çıkarılan tır, kamyon veya iş makinesi güvenli cebe veya kurtarıcı lowbed dorsesine yüklenir. Sigorta ve kasko geri ödemeleri için resmî fatura ve operasyon belgeleri eksiksiz teslim edilir."
+                }
+              ].map((s, idx) => {
+                const Icon = s.icon;
+                return (
+                  <div key={idx} className="p-6 rounded-2xl bg-gray-50 border border-gray-200 flex gap-4">
+                    <div className="w-11 h-11 rounded-xl bg-orange-100 text-orange-600 flex items-center justify-center flex-shrink-0">
+                      <Icon className="h-5 w-5" />
+                    </div>
+                    <div>
+                      <h3 className="font-bold text-gray-900 mb-2">{s.step}</h3>
+                      <p className="text-gray-600 text-sm leading-relaxed">{s.text}</p>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+
+            <div className="p-6 rounded-2xl bg-slate-900 text-white flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+              <div className="flex items-start gap-4">
+                <BookOpen className="h-7 w-7 text-orange-400 flex-shrink-0 mt-1" />
+                <div>
+                  <h3 className="font-bold text-lg mb-1">Kaza Anında Kasko ve Trafik Sigortası Nasıl İşler?</h3>
+                  <p className="text-gray-300 text-sm">
+                    D300 karayolunda devrilen araçlarda kurtarma aşamaları, vinç tonaj seçimi ve sigorta teminat süreci hakkında adım adım rehberimizi okuyabilirsiniz.
+                  </p>
+                </div>
+              </div>
+              <div className="flex flex-wrap gap-3 flex-shrink-0">
+                <Link href="/blog/agir-vasita-kamyon-kurtarma-rehberi" className="px-4 py-2.5 rounded-lg bg-orange-600 hover:bg-orange-500 text-white font-semibold text-sm transition-colors">
+                  Kurtarma Rehberini Oku →
+                </Link>
+                <Link href="/acil-vinc-hizmeti-salihli" className="px-4 py-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-gray-200 font-semibold text-sm border border-slate-700 transition-colors">
+                  7/24 Acil Vinç
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* D300 & Çevre İlçeler Hızlı Müdahale */}
       <section className="py-20 bg-slate-900 text-white">
         <div className="container mx-auto px-4">
@@ -233,6 +308,14 @@ export default function ServiceAgirVasitaKurtarma() {
               {
                 q: "Gece veya tatil günlerinde kurtarma hizmeti veriyor musunuz?",
                 a: "Evet. 7 gün 24 saat acil nöbetçi operatör sistemimiz bulunmaktadır. Gece 03:00'te de arasanız çağrınız yanıtlanır ve araçlarımız hızla sevk edilir."
+              },
+              {
+                q: "D300 karayolunda ve Kula rampalarında ne kadar sürede olay yerine ulaşırsınız?",
+                a: "Salihli merkez çıkışlı ekiplerimiz Salihli OSB ve çevre yoluna ortalama 15-20 dakikada, Ahmetli, Alaşehir ve Kula rampalarına ise yol durumuna göre 25-35 dakikada ulaşmaktadır."
+              },
+              {
+                q: "Yüklü tır veya dorse devrildiğinde yükü boşaltmak gerekir mi?",
+                a: "Aracın tonajına ve devrilme açısına göre değişir. Dorse şasisinin burkulmaması gereken durumlarda önce yük aktarımı yapıyor, ardından aracı güvenli sapanlarla doğrultuyoruz."
               }
             ].map((faq, idx) => (
               <Card key={idx} className="border-0 shadow-sm hover:shadow-md transition-shadow">
@@ -270,11 +353,14 @@ export default function ServiceAgirVasitaKurtarma() {
       <footer className="bg-gray-950 text-white py-12 border-t border-gray-800">
         <div className="container mx-auto px-4 text-center text-gray-400 text-sm">
           <p className="mb-4">© {new Date().getFullYear()} Araz Vinç Salihli. Tüm hakları saklıdır.</p>
-          <div className="flex justify-center gap-6 text-xs text-gray-500">
-            <a href="/" className="hover:text-orange-400 transition-colors">Ana Sayfa</a>
-            <a href="/mobil-vinc-kiralama-salihli" className="hover:text-orange-400 transition-colors">Mobil Vinç</a>
-            <a href="/sepetli-vinc-kiralama-salihli" className="hover:text-orange-400 transition-colors">Sepetli Vinç</a>
-            <a href="/agir-vasita-kurtarma-salihli" className="hover:text-orange-400 transition-colors text-orange-400">Ağır Vasıta Kurtarma</a>
+          <div className="flex flex-wrap justify-center gap-6 text-xs text-gray-400">
+            <Link href="/" className="hover:text-orange-400 transition-colors">Ana Sayfa</Link>
+            <Link href="/mobil-vinc-kiralama-salihli" className="hover:text-orange-400 transition-colors">Mobil Vinç</Link>
+            <Link href="/sepetli-vinc-kiralama-salihli" className="hover:text-orange-400 transition-colors">Sepetli Vinç</Link>
+            <Link href="/agir-vasita-kurtarma-salihli" className="hover:text-orange-400 transition-colors text-orange-400">Ağır Vasıta Kurtarma</Link>
+            <Link href="/acil-vinc-hizmeti-salihli" className="hover:text-orange-400 transition-colors">7/24 Acil Vinç</Link>
+            <Link href="/blog" className="hover:text-orange-400 transition-colors">Blog</Link>
+            <Link href="/blog/agir-vasita-kamyon-kurtarma-rehberi" className="hover:text-orange-400 transition-colors">Kurtarma Rehberi</Link>
           </div>
         </div>
       </footer>

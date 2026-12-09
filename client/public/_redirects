@@ -1,6 +1,7 @@
 # Bilinen sayfalar kendi HTML dosyasını döner.
 # Eşleşmeyen adresler 404.html ile 404 olur. Ana sayfaya 200 ile düşmez.
 /mobil-vinc-kiralama-salihli    /mobil-vinc-kiralama-salihli/index.html    200
+/hiab-vinc-kiralama-salihli    /hiab-vinc-kiralama-salihli/index.html    200
 /sepetli-vinc-kiralama-salihli    /sepetli-vinc-kiralama-salihli/index.html    200
 /agir-vasita-kurtarma-salihli    /agir-vasita-kurtarma-salihli/index.html    200
 /insaat-vinc-kiralama-salihli    /insaat-vinc-kiralama-salihli/index.html    200
@@ -27,4 +28,7 @@
 /kula-vinc-kiralama    /kula-vinc-kiralama/index.html    200
 /demirci-vinc-kiralama    /demirci-vinc-kiralama/index.html    200
 /koprubasi-sarigol-vinc-kiralama    /koprubasi-sarigol-vinc-kiralama/index.html    200
+/sarigol-vinc-kiralama    /sarigol-vinc-kiralama/index.html    200
+/koprubasi-vinc-kiralama    /koprubasi-vinc-kiralama/index.html    200
+/salihli-osb-vinc-kiralama    /salihli-osb-vinc-kiralama/index.html    200
 /ahmetli-vinc-kiralama    /ahmetli-vinc-kiralama/index.html    200

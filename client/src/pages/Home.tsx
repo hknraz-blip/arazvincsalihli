@@ -124,7 +124,7 @@ export default function Home() {
                 <span className="text-orange-300 text-sm font-semibold">Salihli & Manisa 7/24 Vinç Hizmetleri</span>
               </div>
               <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold mb-6 leading-tight">
-                Güvenilir <span className="text-transparent bg-gradient-to-r from-orange-400 to-orange-600 bg-clip-text">Vinç</span> Kiralama
+                Salihli Güvenilir <span className="text-transparent bg-gradient-to-r from-orange-400 to-orange-600 bg-clip-text">Vinç</span> Kiralama
               </h1>
               <p className="text-xl text-gray-300 mb-8 leading-relaxed">
                 Salihli, Ahmetli, Alaşehir, Kula ve Demirci bölgesinde 55 tonluk Hiab, sepetli vinç ve kaza kurtarma filomuzla 7/24 kesintisiz hizmetinizdeyiz.
@@ -285,9 +285,9 @@ export default function Home() {
               </div>
 
               <div className="pt-4 border-t border-gray-100 flex gap-2">
-                <a href="/agir-vasita-kurtarma-salihli" className="flex-1">
+                <a href="/hiab-vinc-kiralama-salihli" className="flex-1">
                   <Button variant="outline" className="w-full border-orange-200 text-orange-700 hover:bg-orange-50 font-semibold text-xs">
-                    Kurtarma Sayfası
+                    Hiab Vinç Detay
                   </Button>
                 </a>
                 <a href="tel:05444513341" onClick={trackCall} className="flex-1">
@@ -548,36 +548,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* FAQ */}
-      <section className="py-24 bg-white">
-        <div className="container mx-auto px-4">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">Sık Sorulan Sorular</h2>
-            <p className="text-lg text-gray-600 max-w-2xl mx-auto">Araz Vinç hizmetleri hakkında sıkça sorulan sorulara cevaplar</p>
-          </div>
-          <div className="max-w-3xl mx-auto space-y-4">
-            {[
-              { q: "Araz Vinç hangi bölgelerde hizmet veriyor?", a: "Salihli, Alaşehir, Kula, Demirci ve çevre ilçelerde hizmet veriyoruz. Acil durumlarda daha geniş bölgelere de ulaşabiliriz." },
-              { q: "Vinç kiralama fiyatları nasıl belirleniyor?", a: "Fiyatlandırma, vinç türü, çalışma süresi, mesafe ve proje türüne göre belirlenir. Ücretsiz teklif almak için bize ulaşabilirsiniz." },
-              { q: "Acil durumlarda ne kadar sürede hizmet alabilir?", a: "7/24 hizmet sunuyoruz. Acil durumlarda genellikle 30 dakika içinde olay yerine ulaşabiliyoruz." },
-              { q: "Operatörleriniz sertifikalı mı?", a: "Evet, tüm operatörlerimiz sertifikalı ve deneyimlidir. Güvenlik standartlarına uygun şekilde çalışırız." },
-            ].map((faq, idx) => (
-              <Card key={idx} className="border-0 hover:shadow-lg transition-shadow">
-                <CardContent className="p-0">
-                  <div className="w-full px-8 py-6 flex items-center justify-between hover:bg-gray-50 transition-colors cursor-pointer">
-                    <h3 className="text-lg font-semibold text-gray-900 text-left">{faq.q}</h3>
-                    <ChevronDown className="h-5 w-5 text-orange-600 flex-shrink-0 ml-4" />
-                  </div>
-                  <div className="px-8 pb-6 border-t border-gray-100">
-                    <p className="text-gray-600 leading-relaxed mt-4">{faq.a}</p>
-                  </div>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* Hizmet Bölgelerimiz */}
       <section id="bolgeler" className="py-24 bg-slate-900 text-white">
         <div className="container mx-auto px-4">
@@ -590,12 +560,14 @@ export default function Home() {
               Salihli merkezimizden çevre ilçelere ortalama 15–35 dakikada ulaşıyor, 7/24 kesintisiz vinç ve ağır yük taşıma hizmeti sunuyoruz.
             </p>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
             {[
-              { title: "Salihli Vinç Kiralama", loc: "Merkez Üs · Anında Çıkış", time: "0-10 Dk", desc: "Tüm mahalleler, sanayi sitesi ve Salihli OSB'de 7/24 kesintisiz hizmet.", href: "/" },
+              { title: "Salihli Vinç Kiralama", loc: "Merkez Üs · Anında Çıkış", time: "0-10 Dk", desc: "Tüm mahalleler ve sanayi sitesinde 7/24 kesintisiz vinç hizmeti.", href: "/" },
+              { title: "Salihli OSB Vinç", loc: "Organize Sanayi · Fabrikalar", time: "5-10 Dk", desc: "Fabrika makine montajı, trafo, CNC ve pres indirme-bindirme.", href: "/salihli-osb-vinc-kiralama" },
               { title: "Ahmetli Vinç Kiralama", loc: "Ahmetli & D300 Hattı", time: "~15 Dk", desc: "Tarımsal tesisler, inşaat projeleri, fabrika ve karayolu acil kurtarma.", href: "/ahmetli-vinc-kiralama" },
               { title: "Alaşehir Vinç Kiralama", loc: "Alaşehir & Sanayi", time: "~30 Dk", desc: "Bağ tesisleri, gıda fabrikaları, makine montajı ve konut inşaatları.", href: "/alasehir-vinc-kiralama" },
-              { title: "Sarıgöl Vinç Kiralama", loc: "Sarıgöl & Köyler", time: "~25 Dk", desc: "Tarımsal depolar, prefabrik montaj ve yük indirme-bindirme hizmetleri.", href: "/koprubasi-sarigol-vinc-kiralama" },
+              { title: "Sarıgöl Vinç Kiralama", loc: "Sarıgöl & Bağ Tesisleri", time: "~25 Dk", desc: "Tarımsal depolar, prefabrik montaj ve yük indirme-bindirme hizmetleri.", href: "/sarigol-vinc-kiralama" },
+              { title: "Köprübaşı Vinç Kiralama", loc: "Köprübaşı & Çevresi", time: "~35 Dk", desc: "Konut inşaatları, çelik konstrüksiyon, sepetli vinç ve yol yardım.", href: "/koprubasi-vinc-kiralama" },
               { title: "Kula Vinç Kiralama", loc: "Kula & OSB Bölgesi", time: "~35 Dk", desc: "İnşaat, sanayi taşımacılığı, trafo montajı ve ağır vasıta yol yardım.", href: "/kula-vinc-kiralama" },
               { title: "Demirci Vinç Kiralama", loc: "Demirci & Dağ Hattı", time: "~60 Dk", desc: "Ağır yük nakliyesi, makine montajı ve zorlu arazi şartlarında kurtarma.", href: "/demirci-vinc-kiralama" },
             ].map((region, idx) => (
@@ -723,6 +695,10 @@ export default function Home() {
                 a: "55 tonluk güçlü Hiab vincimiz ve yumuşak dokulu özel polyester sapanlarımızla aracı şasisinden kavrayarak kaportaya veya mekanik aksama ilave zarar vermeden doğrultuyor ve güvenli alana alıyoruz. Şirketler için resmi faturalı hizmet sunuyoruz."
               },
               {
+                q: "Vinç kiralama fiyatları nasıl belirleniyor?",
+                a: "Fiyatlandırma; seçilen vinç türü (sepetli, mobil veya 55 tonluk Hiab), çalışma süresi (saatlik/günlük), mesafe ve yükün tonajına göre şeffaf şekilde belirlenir. 0544 451 33 41'i arayarak ücretsiz keşif ve net fiyat teklifi alabilirsiniz."
+              },
+              {
                 q: "En hızlı şekilde nasıl vinç kiralayabilir veya fiyat teklifi alabilirim?",
                 a: "0544 451 33 41 numaralı telefonumuzdan bizi arayarak veya WhatsApp üzerinden yapılacak işin türünü ve konumunu ileterek 1 dakika içinde net fiyat teklifi alabilirsiniz."
               }
@@ -834,6 +810,7 @@ export default function Home() {
             <div>
               <h4 className="font-bold text-white text-base mb-4 tracking-wide uppercase text-xs text-orange-400">Hizmetlerimiz</h4>
               <ul className="space-y-2.5 text-sm text-gray-400">
+                <li><a href="/hiab-vinc-kiralama-salihli" className="hover:text-orange-400 transition-colors font-medium text-gray-300">Hiab Vinç Kiralama (55 Ton)</a></li>
                 <li><a href="/mobil-vinc-kiralama-salihli" className="hover:text-orange-400 transition-colors">Mobil Vinç Kiralama</a></li>
                 <li><a href="/sepetli-vinc-kiralama-salihli" className="hover:text-orange-400 transition-colors">Sepetli Vinç Kiralama</a></li>
                 <li><a href="/agir-vasita-kurtarma-salihli" className="hover:text-orange-400 transition-colors font-medium text-gray-300">Ağır Vasıta Kurtarma</a></li>
@@ -849,11 +826,13 @@ export default function Home() {
               <h4 className="font-bold text-white text-base mb-4 tracking-wide uppercase text-xs text-orange-400">Hizmet Bölgelerimiz</h4>
               <ul className="space-y-2.5 text-sm text-gray-400">
                 <li><a href="/" className="hover:text-orange-400 transition-colors font-medium text-gray-300">Salihli Vinç (Merkez)</a></li>
+                <li><a href="/salihli-osb-vinc-kiralama" className="hover:text-orange-400 transition-colors font-medium text-gray-300">Salihli OSB Vinç Kiralama</a></li>
                 <li><a href="/ahmetli-vinc-kiralama" className="hover:text-orange-400 transition-colors">Ahmetli Vinç Kiralama</a></li>
                 <li><a href="/alasehir-vinc-kiralama" className="hover:text-orange-400 transition-colors">Alaşehir Vinç Kiralama</a></li>
+                <li><a href="/sarigol-vinc-kiralama" className="hover:text-orange-400 transition-colors">Sarıgöl Vinç Kiralama</a></li>
+                <li><a href="/koprubasi-vinc-kiralama" className="hover:text-orange-400 transition-colors">Köprübaşı Vinç Kiralama</a></li>
                 <li><a href="/kula-vinc-kiralama" className="hover:text-orange-400 transition-colors">Kula Vinç Kiralama</a></li>
                 <li><a href="/demirci-vinc-kiralama" className="hover:text-orange-400 transition-colors">Demirci Vinç Kiralama</a></li>
-                <li><a href="/koprubasi-sarigol-vinc-kiralama" className="hover:text-orange-400 transition-colors">Köprübaşı & Sarıgöl Vinç</a></li>
               </ul>
             </div>
 

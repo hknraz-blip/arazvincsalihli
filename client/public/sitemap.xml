@@ -7,12 +7,18 @@
   <!-- Ana Sayfa -->
   <url>
     <loc>https://arazvincsalihli.com/</loc>
-    <lastmod>2026-10-31</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.00</priority>
   </url>
 
   <!-- Hizmet Sayfaları -->
+  <url>
+    <loc>https://arazvincsalihli.com/hiab-vinc-kiralama-salihli</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.95</priority>
+  </url>
   <url>
     <loc>https://arazvincsalihli.com/mobil-vinc-kiralama-salihli</loc>
     <lastmod>2026-08-21</lastmod>
@@ -58,6 +64,12 @@
 
   <!-- Konum Sayfaları -->
   <url>
+    <loc>https://arazvincsalihli.com/salihli-osb-vinc-kiralama</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
     <loc>https://arazvincsalihli.com/alasehir-vinc-kiralama</loc>
     <lastmod>2026-04-20</lastmod>
     <changefreq>monthly</changefreq>
@@ -76,10 +88,22 @@
     <priority>0.90</priority>
   </url>
   <url>
-    <loc>https://arazvincsalihli.com/koprubasi-sarigol-vinc-kiralama</loc>
-    <lastmod>2026-08-21</lastmod>
+    <loc>https://arazvincsalihli.com/sarigol-vinc-kiralama</loc>
+    <lastmod>2026-12-10</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.90</priority>
+  </url>
+  <url>
+    <loc>https://arazvincsalihli.com/koprubasi-vinc-kiralama</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.90</priority>
+  </url>
+  <url>
+    <loc>https://arazvincsalihli.com/koprubasi-sarigol-vinc-kiralama</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.80</priority>
   </url>
   <url>
     <loc>https://arazvincsalihli.com/ahmetli-vinc-kiralama</loc>

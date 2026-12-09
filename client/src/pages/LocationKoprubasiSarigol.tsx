@@ -100,14 +100,14 @@ export default function LocationKoprubasiSarigol() {
         <div className="container mx-auto px-4 text-center">
           <h2 className="text-3xl font-bold text-gray-900 mb-6">Salihli'den Tahmini Ulaşım Süreleri</h2>
           <div className="flex justify-center gap-8 flex-wrap">
-            <div className="bg-white border border-orange-200 rounded-xl p-6 min-w-32">
+            <a href="/sarigol-vinc-kiralama" className="bg-white border border-orange-200 hover:border-orange-500 rounded-xl p-6 min-w-40 transition-colors">
               <div className="text-2xl font-bold text-orange-600">~25 dk</div>
-              <div className="text-gray-600 mt-1">Sarıgöl</div>
-            </div>
-            <div className="bg-white border border-orange-200 rounded-xl p-6 min-w-32">
+              <div className="text-gray-700 font-semibold mt-1">Sarıgöl Sayfası →</div>
+            </a>
+            <a href="/koprubasi-vinc-kiralama" className="bg-white border border-orange-200 hover:border-orange-500 rounded-xl p-6 min-w-40 transition-colors">
               <div className="text-2xl font-bold text-orange-600">~35 dk</div>
-              <div className="text-gray-600 mt-1">Köprübaşı</div>
-            </div>
+              <div className="text-gray-700 font-semibold mt-1">Köprübaşı Sayfası →</div>
+            </a>
           </div>
         </div>
       </section>

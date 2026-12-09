@@ -25,6 +25,7 @@ import ServiceConstruction from "../client/src/pages/ServiceConstruction";
 import ServiceIndustrial from "../client/src/pages/ServiceIndustrial";
 import ServiceSepetliVinc from "../client/src/pages/ServiceSepetliVinc";
 import ServiceAgirVasitaKurtarma from "../client/src/pages/ServiceAgirVasitaKurtarma";
+import ServiceHiabVinc from "../client/src/pages/ServiceHiabVinc";
 import Blog from "../client/src/pages/Blog";
 import BlogMobilVincNedir from "../client/src/pages/BlogMobilVincNedir";
 import BlogAcilVincHizmeti from "../client/src/pages/BlogAcilVincHizmeti";
@@ -40,6 +41,9 @@ import LocationAlasehir from "../client/src/pages/LocationAlasehir";
 import LocationKula from "../client/src/pages/LocationKula";
 import LocationDemirci from "../client/src/pages/LocationDemirci";
 import LocationKoprubasiSarigol from "../client/src/pages/LocationKoprubasiSarigol";
+import LocationSarigol from "../client/src/pages/LocationSarigol";
+import LocationKoprubasi from "../client/src/pages/LocationKoprubasi";
+import LocationSalihliOsb from "../client/src/pages/LocationSalihliOsb";
 import LocationAhmetli from "../client/src/pages/LocationAhmetli";
 
 interface RouteDef {
@@ -66,6 +70,16 @@ const routes: RouteDef[] = [
       title: "Mobil Vinç Kiralama Salihli | 10–55 Ton | Araz Vinç – 7/24",
       description: "Salihli, Alaşehir, Kula ve Ahmetli'de 10 tondan 55 tona kadar mobil vinç kiralama. İnşaat, fabrika, montaj ve ağır nakliye. 7/24 arayın: 0544 451 33 41",
       canonical: "https://arazvincsalihli.com/mobil-vinc-kiralama-salihli",
+      ogImage: "https://arazvincsalihli.com/araz-vinc-machine.jpg",
+    },
+  },
+  {
+    path: "/hiab-vinc-kiralama-salihli",
+    component: ServiceHiabVinc,
+    fallbackSeo: {
+      title: "Salihli Hiab Vinç Kiralama | 55 Ton Kamyon Üstü Katlanır Bomlu Vinç – Araz Vinç",
+      description: "Salihli, Salihli OSB, Alaşehir, Kula, Sarıgöl ve Ahmetli'de 55 tonluk Hiab vinç kiralama. Kamyon üstü katlanır bomla konteyner, trafo, makine indirme ve nakliye. Tel: 0544 451 33 41",
+      canonical: "https://arazvincsalihli.com/hiab-vinc-kiralama-salihli",
       ogImage: "https://arazvincsalihli.com/araz-vinc-machine.jpg",
     },
   },
@@ -329,6 +343,36 @@ const routes: RouteDef[] = [
       title: "Köprübaşı & Sarıgöl Vinç Kiralama | Araz Vinç – 7/24",
       description: "Köprübaşı ve Sarıgöl ilçelerinde bağ, tarım tesisi, inşaat ve sanayi projelerine özel vinç kiralama çözümleri. 7/24 arayın: 0544 451 33 41",
       canonical: "https://arazvincsalihli.com/koprubasi-sarigol-vinc-kiralama",
+      ogImage: "https://arazvincsalihli.com/araz-vinc-machine.jpg",
+    },
+  },
+  {
+    path: "/sarigol-vinc-kiralama",
+    component: LocationSarigol,
+    fallbackSeo: {
+      title: "Sarıgöl Vinç Kiralama | Hiab, Sepetli & Mobil Vinç | Araz Vinç – 7/24",
+      description: "Sarıgöl'de 55 tonluk Hiab vinç, sepetli vinç ve mobil vinç kiralama. Bağ tesisleri, tarımsal depolar, inşaat ve acil kurtarma. ~25 dk ulaşım. Tel: 0544 451 33 41",
+      canonical: "https://arazvincsalihli.com/sarigol-vinc-kiralama",
+      ogImage: "https://arazvincsalihli.com/araz-vinc-machine.jpg",
+    },
+  },
+  {
+    path: "/koprubasi-vinc-kiralama",
+    component: LocationKoprubasi,
+    fallbackSeo: {
+      title: "Köprübaşı Vinç Kiralama | Hiab, Sepetli & Mobil Vinç | Araz Vinç – 7/24",
+      description: "Manisa Köprübaşı'nda 55 tonluk Hiab vinç, sepetli platform ve mobil vinç kiralama. İnşaat, çelik çatı, konteyner ve 7/24 kurtarma. ~35 dk ulaşım. Tel: 0544 451 33 41",
+      canonical: "https://arazvincsalihli.com/koprubasi-vinc-kiralama",
+      ogImage: "https://arazvincsalihli.com/araz-vinc-machine.jpg",
+    },
+  },
+  {
+    path: "/salihli-osb-vinc-kiralama",
+    component: LocationSalihliOsb,
+    fallbackSeo: {
+      title: "Salihli OSB Vinç Kiralama | Organize Sanayi Makine & Fabrika Vinci – Araz Vinç",
+      description: "Salihli Organize Sanayi Bölgesi (1. ve 2. Etap) fabrikaları için 55 tonluk Hiab, mobil ve sepetli vinç kiralama. CNC, pres, trafo montajı ve 5-10 dk ulaşım. Tel: 0544 451 33 41",
+      canonical: "https://arazvincsalihli.com/salihli-osb-vinc-kiralama",
       ogImage: "https://arazvincsalihli.com/araz-vinc-machine.jpg",
     },
   },

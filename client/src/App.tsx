@@ -14,6 +14,7 @@ import ServiceConstruction from "./pages/ServiceConstruction";
 import ServiceIndustrial from "./pages/ServiceIndustrial";
 import ServiceSepetliVinc from "./pages/ServiceSepetliVinc";
 import ServiceAgirVasitaKurtarma from "./pages/ServiceAgirVasitaKurtarma";
+import ServiceHiabVinc from "./pages/ServiceHiabVinc";
 import Blog from "./pages/Blog";
 import BlogSalihliVincKiralama from "./pages/BlogSalihliVincKiralama";
 import BlogSepetliVincMiIskeleMi from "./pages/BlogSepetliVincMiIskeleMi";
@@ -29,6 +30,9 @@ import LocationAlasehir from "./pages/LocationAlasehir";
 import LocationKula from "./pages/LocationKula";
 import LocationDemirci from "./pages/LocationDemirci";
 import LocationKoprubasiSarigol from "./pages/LocationKoprubasiSarigol";
+import LocationSarigol from "./pages/LocationSarigol";
+import LocationKoprubasi from "./pages/LocationKoprubasi";
+import LocationSalihliOsb from "./pages/LocationSalihliOsb";
 import LocationAhmetli from "./pages/LocationAhmetli";
 
 function AppRouter() {
@@ -39,6 +43,7 @@ function AppRouter() {
         <Route path="/files" component={FileManager} />
         {/* Hizmet sayfaları */}
         <Route path="/mobil-vinc-kiralama-salihli" component={ServiceMobilCrane} />
+        <Route path="/hiab-vinc-kiralama-salihli" component={ServiceHiabVinc} />
         <Route path="/sepetli-vinc-kiralama-salihli" component={ServiceSepetliVinc} />
         <Route path="/agir-vasita-kurtarma-salihli" component={ServiceAgirVasitaKurtarma} />
         <Route path="/insaat-vinc-kiralama-salihli" component={ServiceConstruction} />
@@ -68,6 +73,9 @@ function AppRouter() {
         <Route path="/kula-vinc-kiralama" component={LocationKula} />
         <Route path="/demirci-vinc-kiralama" component={LocationDemirci} />
         <Route path="/koprubasi-sarigol-vinc-kiralama" component={LocationKoprubasiSarigol} />
+        <Route path="/sarigol-vinc-kiralama" component={LocationSarigol} />
+        <Route path="/koprubasi-vinc-kiralama" component={LocationKoprubasi} />
+        <Route path="/salihli-osb-vinc-kiralama" component={LocationSalihliOsb} />
         <Route path="/ahmetli-vinc-kiralama" component={LocationAhmetli} />
         <Route path="/404" component={NotFound} />
         <Route component={NotFound} />

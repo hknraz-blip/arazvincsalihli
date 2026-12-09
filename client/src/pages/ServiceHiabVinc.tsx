@@ -31,7 +31,7 @@ export default function ServiceHiabVinc() {
               url: "https://arazvincsalihli.com",
               address: {
                 "@type": "PostalAddress",
-                streetAddress: "Abay Bulvari No: 72",
+                streetAddress: "Gaziler, 584. Sokak No:24",
                 addressLocality: "Salihli",
                 addressRegion: "Manisa",
                 postalCode: "45300",

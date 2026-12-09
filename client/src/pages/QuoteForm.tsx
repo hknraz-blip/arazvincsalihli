@@ -232,7 +232,7 @@ export default function QuoteForm() {
                     <div>
                       <h4 className="font-bold text-gray-900 mb-2">Adres</h4>
                       <p className="text-gray-600">
-                        Abay Bulvarı No: 72<br />
+                        Gaziler Mah. 584. Sokak No:24<br />
                         Salihli / Manisa
                       </p>
                     </div>
